@@ -1,7 +1,7 @@
 import re
 
 def validate_email(email):
-    pattern = r'^[\w\.-]+@[\w\.-]+\.\w+$'
+    pattern = r'^[a-zA-Z0-9]+[._+-]?[a-zA-Z0-9]+@[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+$'
     
     if re.match(pattern, email):
         return "Valid Email"
@@ -12,11 +12,12 @@ def validate_email(email):
 # Test cases
 if __name__ == "__main__":
     emails = [
-        "test@gmail.com",
-        "user.name@yahoo.com",
-        "user123@domain.co.in",
-        "invalid-email@.com",
-        "abc@domain"
+        "abc.xyz@gmail.co.in",     # valid (subdomain)
+        "abc+test@gmail.com",     # valid (special char)
+        "user_name@yahoo.com",    # valid
+        "user..name@gmail.com",   # invalid
+        "user@.com",              # invalid
+        "user@domain"             # invalid
     ]
 
     for email in emails:
