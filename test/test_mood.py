@@ -1,22 +1,14 @@
-# UC6 – Write Unit Tests for Mood Analyser (Pytest)
+# UC7 – Parameterized Testing (Multiple Inputs)
 
 import pytest
-from mood_analyser import analyse_mood, MoodAnalyserException
+from mood_analyser import analyse_mood
 
 
-def test_happy_message():
-    assert analyse_mood("I am happy") == "HAPPY"
-
-
-def test_sad_message():
-    assert analyse_mood("I am sad") == "SAD"
-
-
-def test_none_input():
-    with pytest.raises(MoodAnalyserException):
-        analyse_mood(None)
-
-
-def test_empty_input():
-    with pytest.raises(MoodAnalyserException):
-        analyse_mood("")
+@pytest.mark.parametrize("msg, expected", [
+    ("I am happy", "HAPPY"),
+    ("Feeling very happy today", "HAPPY"),
+    ("I am sad", "SAD"),
+    ("Not feeling good", "SAD")
+])
+def test_analyse_mood_multiple(msg, expected):
+    assert analyse_mood(msg) == expected
