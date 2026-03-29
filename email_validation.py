@@ -1,24 +1,26 @@
 import re
 
-def validate_email(email):
-    pattern = r'^[a-zA-Z0-9]+[._+-]?[a-zA-Z0-9]+@[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+$'
+def extract_email_parts(email):
+    pattern = r'^([\w\.-]+)@([\w\.-]+)\.\w+$'
     
-    if re.match(pattern, email):
-        return "Valid Email"
+    match = re.match(pattern, email)
+    
+    if match:
+        username, domain = match.groups()
+        return username, domain.split('.')[0]
     else:
-        return "Invalid Email"
+        return "Invalid Email", "Invalid Email"
 
 
 # Test cases
 if __name__ == "__main__":
     emails = [
-        "abc.xyz@gmail.co.in",     # valid (subdomain)
-        "abc+test@gmail.com",     # valid (special char)
-        "user_name@yahoo.com",    # valid
-        "user..name@gmail.com",   # invalid
-        "user@.com",              # invalid
-        "user@domain"             # invalid
+        "test@gmail.com",
+        "user.name@yahoo.com",
+        "abc123@company.co.in",
+        "invalid-email@.com"
     ]
 
     for email in emails:
-        print(f"{email} -> {validate_email(email)}")
+        username, domain = extract_email_parts(email)
+        print(f"{email} -> Username: {username}, Domain: {domain}")
