@@ -1,3 +1,5 @@
+# UC6 – Write Unit Tests for Mood Analyser (Pytest)
+
 class MoodAnalyserException(Exception):
     pass
 
@@ -13,19 +15,3 @@ def analyse_mood(message):
         return "HAPPY"
     else:
         return "SAD"
-
-
-# Test cases
-if __name__ == "__main__":
-    messages = [
-        "I am happy",
-        "",
-        None,
-        "I am sad"
-    ]
-
-    for msg in messages:
-        try:
-            print(f"Message: {msg} -> Mood: {analyse_mood(msg)}")
-        except MoodAnalyserException as e:
-            print(f"Message: {msg} -> Error: {e}")
