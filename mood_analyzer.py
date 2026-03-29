@@ -1,4 +1,14 @@
+class MoodAnalyserException(Exception):
+    pass
+
+
 def analyse_mood(message):
+    if message is None:
+        raise MoodAnalyserException("Input cannot be None")
+    
+    if message.strip() == "":
+        raise MoodAnalyserException("Input cannot be empty")
+    
     if "happy" in message.lower():
         return "HAPPY"
     else:
@@ -8,11 +18,14 @@ def analyse_mood(message):
 # Test cases
 if __name__ == "__main__":
     messages = [
-        "I am very happy today",
-        "This is a sad day",
-        "Feeling happy and excited",
-        "Not feeling good"
+        "I am happy",
+        "",
+        None,
+        "I am sad"
     ]
 
     for msg in messages:
-        print(f"Message: '{msg}' -> Mood: {analyse_mood(msg)}")
+        try:
+            print(f"Message: {msg} -> Mood: {analyse_mood(msg)}")
+        except MoodAnalyserException as e:
+            print(f"Message: {msg} -> Error: {e}")
