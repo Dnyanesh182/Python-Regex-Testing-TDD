@@ -1,14 +1,24 @@
-# UC7 – Parameterized Testing (Multiple Inputs)
+# UC8 – Refactor Code Using TDD Approach
 
 import pytest
-from mood_analyser import analyse_mood
+from mood_analyser import MoodAnalyser, MoodAnalyserException
 
 
-@pytest.mark.parametrize("msg, expected", [
-    ("I am happy", "HAPPY"),
-    ("Feeling very happy today", "HAPPY"),
-    ("I am sad", "SAD"),
-    ("Not feeling good", "SAD")
-])
-def test_analyse_mood_multiple(msg, expected):
-    assert analyse_mood(msg) == expected
+def test_happy_message():
+    analyser = MoodAnalyser("I am happy")
+    assert analyser.analyse() == "HAPPY"
+
+
+def test_sad_message():
+    analyser = MoodAnalyser("I am sad")
+    assert analyser.analyse() == "SAD"
+
+
+def test_none_input():
+    with pytest.raises(MoodAnalyserException):
+        MoodAnalyser(None).analyse()
+
+
+def test_empty_input():
+    with pytest.raises(MoodAnalyserException):
+        MoodAnalyser("").analyse()

@@ -1,17 +1,20 @@
-# UC6 – Write Unit Tests for Mood Analyser (Pytest)
+# UC8 – Refactor Code Using TDD Approach
 
 class MoodAnalyserException(Exception):
     pass
 
 
-def analyse_mood(message):
-    if message is None:
-        raise MoodAnalyserException("Input cannot be None")
-    
-    if message.strip() == "":
-        raise MoodAnalyserException("Input cannot be empty")
-    
-    if "happy" in message.lower():
-        return "HAPPY"
-    else:
+class MoodAnalyser:
+    def __init__(self, message):
+        self.message = message
+
+    def analyse(self):
+        if self.message is None:
+            raise MoodAnalyserException("Input cannot be None")
+        
+        if self.message.strip() == "":
+            raise MoodAnalyserException("Input cannot be empty")
+        
+        if "happy" in self.message.lower():
+            return "HAPPY"
         return "SAD"
